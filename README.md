@@ -16,7 +16,9 @@ Augury/
 │   ├── Sources/AuguryKit/
 │   │   ├── Roster/     list import (official app + New Recruit text exports)
 │   │   ├── Matching/   name normalization for matching lists to rules data
-│   │   └── Rules/      Augury's rules types + the RulesDataProvider protocol
+│   │   ├── Rules/      Augury's rules types, RulesDataProvider protocol,
+│   │   │               RulesLibrary (refresh + on-device cache)
+│   │   └── Providers/  data sources; Wahapedia is the only one so far
 │   └── Tests/AuguryKitTests/
 │       └── Fixtures/   real exports used as parser test cases
 ├── Augury/             the iOS app (Xcode project, created in Xcode)

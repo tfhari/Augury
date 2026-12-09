@@ -22,18 +22,30 @@ public struct Datasheet: Sendable, Codable, Equatable, Identifiable {
     public var id: String
     public var name: String
     public var factionID: String
+    /// Battlefield role as the source words it, e.g. "Characters".
+    public var role: String?
+    public var isLegends: Bool
     public var models: [ModelProfile]
     public var weapons: [WeaponProfile]
     public var costs: [UnitCost]
+    /// Wounds range where the unit's stats get worse, e.g. "1-5".
+    public var damagedWounds: String?
+    /// What changes in that range, as plain text.
+    public var damagedDescription: String?
 
-    public init(id: String, name: String, factionID: String,
-                models: [ModelProfile] = [], weapons: [WeaponProfile] = [], costs: [UnitCost] = []) {
+    public init(id: String, name: String, factionID: String, role: String? = nil, isLegends: Bool = false,
+                models: [ModelProfile] = [], weapons: [WeaponProfile] = [], costs: [UnitCost] = [],
+                damagedWounds: String? = nil, damagedDescription: String? = nil) {
         self.id = id
         self.name = name
         self.factionID = factionID
+        self.role = role
+        self.isLegends = isLegends
         self.models = models
         self.weapons = weapons
         self.costs = costs
+        self.damagedWounds = damagedWounds
+        self.damagedDescription = damagedDescription
     }
 }
 
@@ -79,9 +91,13 @@ public struct WeaponProfile: Sendable, Codable, Equatable {
     public var armourPenetration: Int
     public var damage: String
     public var keywords: [WeaponKeyword]
+    /// Source text that isn't a keyword list (a rule written as a sentence), kept as-is.
+    public var notes: String?
 
     public init(name: String, type: WeaponType, range: String?, attacks: String, skill: Int?,
-                strength: String, armourPenetration: Int, damage: String, keywords: [WeaponKeyword]) {
+                strength: String, armourPenetration: Int, damage: String, keywords: [WeaponKeyword],
+                notes: String? = nil) {
+        self.notes = notes
         self.name = name
         self.type = type
         self.range = range
